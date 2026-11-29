@@ -85,8 +85,18 @@ body {
 }
 
 #area-list {
-  padding: 12px;
+  padding: 8px;
   background-color: antiquewhite;
   border-radius: 8px;
+}
+
+#area-list li>button{
+  width: 40%;
+}
+
+.selesai {
+  text-decoration: line-through;
+  color: gray;
+  opacity: 0.6;
 }
 

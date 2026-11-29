@@ -18,19 +18,19 @@ const hari = namaHari[hariIni.getDay()];
 document.getElementById("tanggal2").textContent =
   `${hari}, ${tanggal}-${bulan}-${tahun}`;
 
-const myList = [];
+const myList = JSON.parse(localStorage.getItem('todo')) || [];
 const myInput = document.getElementById("myInput");
 const buttonAdd = document.getElementById("btn");
 const areaList = document.getElementById("area-list");
 
-// const deleteBtn = document.createElement("span");
-// const x = document.createTextNode("x");
 
-// deletBtn.appendChild(x);
+function simpanTugas(){
+  localStorage.setItem('todo', JSON.stringify(myList))
+}
 
 function tambahTugas() {
   let tugasBaru = myInput.value;
-  if (tugasBaru === "") {
+  if (tugasBaru.trim() === "") {
     alert("isi tugas terlebih dahulu");
     return;
   }
@@ -42,6 +42,7 @@ function tambahTugas() {
   myList.push(tugas);
 
   tampilTugas();
+  simpanTugas()
 
   myInput.value = "";
 }
@@ -54,8 +55,41 @@ function tampilTugas() {
 
     li.textContent = item.nama;
 
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.textContent = "HAPUS";
+
+    const btnSelesai = document.createElement("button")
+    btnSelesai.textContent = "Selesai"
+
+    li.appendChild(btnSelesai)
+
+    li.appendChild(deleteBtn);
+
     areaList.appendChild(li);
+
+    deleteBtn.addEventListener("click", function () {
+      myList.splice(index, 1);
+
+      tampilTugas();
+    });
+
+    btnSelesai.addEventListener('click',function(){
+      item.selesai = !item.selesai;
+
+
+        if(item.selesai){
+          li.classList.add('selesai')
+        }
+
+
+      simpanTugas()
+      tampilTugas()
+    })
+
   });
 }
 
 buttonAdd.addEventListener("click", tambahTugas);
+
+tampilTugas()
